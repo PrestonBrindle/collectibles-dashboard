@@ -1,28 +1,37 @@
-# Card Ledger — collectibles dashboard
+# Project Pipeline — Project Operations Dashboard
 
-A responsive browser-based inventory for sports cards, using fictional sample data and manually entered valuations.
+A local-first business dashboard for planning development assignments, estimating project contribution, and tracking workload. The included sample projects are fictional.
 
 ## Features
-- Add, edit, and remove card records.
-- Search, filter by sport, and sort by estimated value or difference.
-- Compute collection cost, estimated value, and unrealized difference using integer cents.
-- Persist locally and export CSV with spreadsheet-formula injection precautions.
-- Display value distribution by sport; no external market API or backend.
 
-## Run
-Open index.html in a modern browser or serve with `python -m http.server 8000`. No dependencies.
+- Create, edit, and remove project records with project type, stage, budgeted hours, quoted fee, hourly labor cost and optional due date.
+- Search by project name or type, filter by stage, and sort by deadline, fee or workload.
+- Summarize project counts, active projects, budgeted hours, quoted fees and estimated contribution.
+- Visualize workload distribution by stage.
+- Save records in browser local storage and export CSV with spreadsheet-formula injection precautions.
+- Responsive layout, labeled controls, status announcements and keyboard-accessible table scrolling.
 
-## Verification checklist
-1. Initial sample: 3 cards, $128 cost, $146 estimated value, $18 difference.
-2. Add a $10 card valued at $15; totals should increase by $10 and $15.
-3. Edit a card, filter and sort; verify metrics reflect the entire collection.
-4. Reload and verify data persists; export CSV and inspect quoting.
-5. Remove an item, confirm the action, and restore sample data.
-6. Check narrow viewport, keyboard focus, and storage-disabled behavior.
+## Run locally
 
-## Architecture and limitations
-A single-page prototype: pure aggregation/filter functions, validated local storage, rendering through DOM textContent, and event-driven CRUD. No account sync, external prices, or backup import. Clearing browser storage removes the collection. AI-assisted portfolio demonstration, not commercial client work. Browser testing is pending. To deploy, enable GitHub Pages from main / root.
+Open `index.html` in a modern browser, or run `python -m http.server 8000` and visit http://localhost:8000. No dependencies or build step.
 
-## Automated checks
+## Implementation
 
-Run `node --test tests.mjs` with Node.js 20 or newer. The suite checks source structure, JavaScript syntax, and selected logic or mocked interactions. The assertions were verified against the committed source in a JavaScript harness; the Node CLI and real-browser checks have not been run here. These are not end-to-end tests.
+Data is modeled as validated project records. Hours are represented in quarter-hour units and currency in integer cents. Estimated contribution equals quoted fee minus budgeted labor cost; it excludes taxes and overhead and is not realized profit. Pure functions handle aggregation, validation, date sorting and filtering. DOM updates use textContent for user-provided strings. Persistence uses a dedicated local storage key.
+
+## Automated tests
+
+Run `node --test tests.mjs` with Node.js 20 or newer. Four test groups cover document structure, syntax, budgeting, rounding, filters, sorting, validation and CSV safety. All 34 assertions were verified against the committed source in a JavaScript harness. The Node CLI and end-to-end browser tests have not been run here.
+
+## Manual verification checklist
+
+1. Initial sample: 3 projects, 48 hours, $4,950 quoted fees, $2,630 estimated contribution.
+2. Add a fictional project with 10 hours, $1,000 fee and $50 hourly cost. Expect 58 hours, $5,950 quoted fees and $3,130 contribution.
+3. Edit its stage to Complete; confirm active count changes. Filter and sort; summary metrics should still reflect the full register.
+4. Add a due date, sort by deadline, and verify undated records appear last.
+5. Reload, check persistence, export CSV and inspect quoted values. Remove a record or restore sample data.
+6. Test keyboard navigation, narrow screens, and behavior when storage is blocked.
+
+## Scope and provenance
+
+AI-assisted portfolio demonstration for technical review and learning, not a client engagement. No backend, accounts, multi-user synchronization, or external financial data. Browser and accessibility testing remain pending. GitHub Pages can be enabled in repository Settings → Pages using main / root.
