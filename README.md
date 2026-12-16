@@ -22,3 +22,7 @@ Open index.html in a modern browser or serve with `python -m http.server 8000`. 
 
 ## Architecture and limitations
 A single-page prototype: pure aggregation/filter functions, validated local storage, rendering through DOM textContent, and event-driven CRUD. No account sync, external prices, or backup import. Clearing browser storage removes the collection. AI-assisted portfolio demonstration, not commercial client work. Browser testing is pending. To deploy, enable GitHub Pages from main / root.
+
+## Automated checks
+
+Run `node --test tests.mjs` with Node.js 20 or newer. The suite checks source structure, JavaScript syntax, and selected logic or mocked interactions. The assertions were verified against the committed source in a JavaScript harness; the Node CLI and real-browser checks have not been run here. These are not end-to-end tests.
